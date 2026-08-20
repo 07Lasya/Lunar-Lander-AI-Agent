@@ -47,13 +47,13 @@ def policy_action(params: np.ndarray, observation: np.ndarray) -> int:
         raise ValueError(f"ERROR: Expected {expected_size} parameters, but got {params.size}.")
 
     # Reshape: First 32 elements -> weights (8x4), Last 4 elements -> biases
-    W = params[:32].reshape(8, 4)
+    weights = params[:32].reshape(8, 4)
     b = params[32:]
 
     # Clip observation values to [-1, 1] for numerical stability
     observation = np.clip(np.asarray(observation, dtype=np.float64), -1.0, 1.0)
 
-    logits = np.dot(observation, W) + b
+    logits = np.dot(observation, weights) + b
 
     # Numerically stable softmax
     max_logit = np.max(logits)
