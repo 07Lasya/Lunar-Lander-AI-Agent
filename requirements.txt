@@ -1,0 +1,17 @@
+# ── Core ──────────────────────────────────────────────────────────────────────
+numpy>=1.24,<3.0
+
+# ── Training (optional, only needed when running train.py) ────────────────────
+# Uncomment the line below to enable gymnasium + rendering
+# gymnasium[box2d]>=0.29
+
+# ── Evaluation helper ─────────────────────────────────────────────────────────
+# gymnasium[box2d]>=0.29    # same as above — uncomment to enable
+
+# ── Progress bar (used by train.py) ──────────────────────────────────────────
+# tqdm>=4.60
+
+# ── Development / Testing ─────────────────────────────────────────────────────
+# pytest>=7.4
+# pytest-cov>=4.0
+# ruff>=0.4

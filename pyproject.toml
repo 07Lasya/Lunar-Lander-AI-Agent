@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name            = "lunar-lander-ai-agent"
+version         = "1.0.0"
+description     = "LunarLander-v2 agent trained with PSO + Tabu Search optimisation"
+readme          = "README.md"
+license         = { file = "LICENSE" }
+requires-python = ">=3.9"
+
+authors = [
+  { name = "VBC Exports Limited" },
+]
+
+keywords = [
+  "reinforcement-learning",
+  "particle-swarm-optimisation",
+  "tabu-search",
+  "lunar-lander",
+  "gymnasium",
+  "openai",
+]
+
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+train = [
+  "gymnasium[box2d]>=0.29",
+  "tqdm>=4.60",
+]
+dev = [
+  "gymnasium[box2d]>=0.29",
+  "tqdm>=4.60",
+  "pytest>=7.4",
+  "pytest-cov>=4.0",
+  "ruff>=0.4",
+]
+
+[project.urls]
+Homepage    = "https://github.com/YOUR_USERNAME/Lunar-Lander-AI-Agent"
+Repository  = "https://github.com/YOUR_USERNAME/Lunar-Lander-AI-Agent"
+"Bug Tracker" = "https://github.com/YOUR_USERNAME/Lunar-Lander-AI-Agent/issues"
+
+[project.scripts]
+lander-train    = "train:main"
+lander-evaluate = "evaluate:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts   = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+select = ["E", "F", "W", "I", "N", "UP"]
