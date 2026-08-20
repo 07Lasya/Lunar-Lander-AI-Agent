@@ -20,7 +20,6 @@ Install extras for training:
 from __future__ import annotations
 
 import argparse
-import os
 import time
 from pathlib import Path
 
@@ -34,7 +33,7 @@ except ImportError as exc:  # pragma: no cover
         "Training dependencies missing. Run: pip install gymnasium[box2d] tqdm"
     ) from exc
 
-from src.agent import LunarLanderAgent, N_PARAMS
+from src.agent import N_PARAMS, LunarLanderAgent
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Evaluation helper

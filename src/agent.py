@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import numpy as np
 
-
 # ──────────────────────────────────────────────────────────────────────────────
 # Constants
 # ──────────────────────────────────────────────────────────────────────────────
@@ -59,7 +58,7 @@ class LunarLanderAgent:
     # ------------------------------------------------------------------
 
     @classmethod
-    def from_file(cls, path: str) -> "LunarLanderAgent":
+    def from_file(cls, path: str) -> LunarLanderAgent:
         """Load a saved parameter file (.npy) and return an agent instance."""
         raw = np.load(path, allow_pickle=True)
         # Handle object arrays (legacy save format)

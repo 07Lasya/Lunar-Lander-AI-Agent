@@ -8,13 +8,13 @@ Run with:
 """
 
 from pathlib import Path
+
 import numpy as np
 import pytest
 
 from policy import policy_action
-from src.agent import LunarLanderAgent, policy_action as src_policy_action
-from src.agent import N_PARAMS, N_ACTIONS, N_OBSERVATIONS
-
+from src.agent import N_ACTIONS, N_OBSERVATIONS, N_PARAMS, LunarLanderAgent
+from src.agent import policy_action as src_policy_action
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Fixtures
